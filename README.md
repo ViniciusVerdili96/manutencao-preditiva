@@ -15,8 +15,8 @@ fictional company.
 
 [![Watch the demo](media/video-cover.jpg)](media/demo.mp4)
 
-*1 min 22 s video: the fan running, the speed change, and the alert appearing on screen. The
-narration subtitles and the app interface are in Brazilian Portuguese.*
+*1 min 22 s video, **narrated by me in English**, with Brazilian Portuguese subtitles: the fan
+running, the speed change, and the alert appearing on screen. The app interface is in Portuguese.*
 
 ## What it does
 
@@ -161,4 +161,4 @@ public domain.
 
 ## Author
 
-**Vinicius Verdili**, Computer Engineering student. This is a personal project.
+**Vinicius Verdili**, Computer Engineering student. The project was my own idea, built for college.
