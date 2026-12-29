@@ -1,0 +1,18 @@
+Drivers USB do ESP32
+
+Use somente se o programa disser que falta o driver. Com internet, o Windows
+costuma instalar o driver sozinho, cerca de 1 minuto depois de conectar a placa.
+
+O programa mostra qual driver falta:
+
+CH340 ou CH9102
+  Baixe o instalador CH341SER no site do fabricante, a WCH (wch-ic.com),
+  abra o arquivo e clique em INSTALL.
+
+CP210x
+  Baixe "CP210x Universal Windows Driver" no site do fabricante:
+  https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers
+  Extraia o arquivo .zip, clique com o botao direito em silabser.inf e escolha
+  Instalar.
+
+Depois de instalar, desconecte o cabo USB e conecte de novo.
