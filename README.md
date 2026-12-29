@@ -109,11 +109,56 @@ The hardware and wiring are in [Hardware](docs/hardware.md).
 - **The system detects a deviation from the pattern, not the type of fault.** A real application
   would need to compare readings at the same speed and validate them against physical faults.
 
-## About the code
+## How this was built
 
-The source code for this project is not published. This repository presents how it works, its
-architecture, and its results.
+**The code was written with AI tools.** My part was to define the problem, assemble the hardware, and
+test it on a real fan. I am now studying the code to understand it and improve it on my own.
+
+## Run it yourself
+
+You can try the dashboard without any hardware, using simulated data. It was built and tested on
+Windows, and it needs Python 3.12 or newer.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m preditiva --simulate
+```
+
+In the **Clientes** tab ("Customers"), pick a customer and click **Simular falha neste cliente**
+("simulate a fault for this customer"). The alert appears in about 2 seconds.
+
+With the ESP32 connected, open `iniciar.bat`. It finds the board and installs the firmware if needed.
+This step uses the Arduino IDE 2 and downloads about 2 GB the first time.
+
+To run the automated tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+```
+
+## Project structure
+
+```text
+firmware/vibration_sensor/   ESP32 firmware (C++)
+preditiva/                   Desktop app (Python)
+  config.py                  All adjustable settings
+  features.py                RMS and spectrum
+  diagnosis.py               Calibration and fault decision
+  monitor.py                 Connects the readings to the analysis
+  sources.py                 USB reading and simulator
+  ui.py, globe.py, tray.py   Interface
+tests/                       Automated tests
+tools/                       Script that generates the globe's dots
+```
+
+The code comments and the interface are in Brazilian Portuguese.
+
+## Credits
+
+The country outlines come from [Natural Earth](https://www.naturalearthdata.com/), which is in the
+public domain.
 
 ## Author
 
-**Vinicius Verdili**, a project built for presentations at college and at work.
+**Vinicius Verdili**, Computer Engineering student. This is a personal project.
